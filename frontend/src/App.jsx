@@ -4,7 +4,7 @@ import "./App.css";
 import Auth from "./auth";
 import { supabase } from "./supabaseClient";
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "https://voiceai-speech-to-text.onrender.com";
 
 // Load this user's history from Supabase.
 // If the database is empty, migrate their old browser history first.
