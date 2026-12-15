@@ -19,13 +19,13 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
+        "https://voiceai-speech-to-text.vercel.app",
         "https://voiceai-speech-to-text-6nvio7hz5-kavinnilavan9-6750s-projects.vercel.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
 MAX_FILE_SIZE = 25 * 1024 * 1024
 
 ALLOWED_EXTENSIONS = {
