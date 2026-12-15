@@ -1,0 +1,20 @@
+# Python
+**/venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secret files
+.env
+.env.*
+!.env.example
+
+# React
+node_modules/
+dist/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
