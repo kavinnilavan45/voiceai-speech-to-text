@@ -72,6 +72,7 @@ function App() {
 
   const [activeTab, setActiveTab] = useState("transcribe");
   const [file, setFile] = useState(null);
+  const [recordedFile, setRecordedFile] = useState(null);
   const [transcript, setTranscript] = useState("");
   const [recording, setRecording] = useState(false);
   const [isTranscribing, setIsTranscribing] = useState(false);
@@ -123,6 +124,7 @@ function App() {
         setHistory([]);
         setTranscript("");
         setFile(null);
+        setRecordedFile(null);
         setSelectedHistoryId(null);
         return;
       }
@@ -185,15 +187,17 @@ function App() {
 
   const handleFileChange = (event) => {
     setFile(event.target.files?.[0] || null);
+    setRecordedFile(null);
     setTranscript("");
     setSelectedHistoryId(null);
     setError("");
     setMessage("");
   };
 
+  // Transcribe the selected audio file or recording.
   const handleTranscribe = async () => {
     if (!file) {
-      setError("Please select an audio file first.");
+      setError("Please select or record an audio file first.");
       return;
     }
 
@@ -250,9 +254,13 @@ function App() {
     }
   };
 
+  // Start microphone recording.
   const startRecording = async () => {
     setError("");
     setMessage("");
+    setRecordedFile(null);
+    setFile(null);
+    setTranscript("");
 
     if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
       setError("Audio recording is not supported in this browser.");
@@ -293,10 +301,11 @@ function App() {
         );
 
         setFile(audioFile);
+        setRecordedFile(audioFile);
         setTranscript("");
         setSelectedHistoryId(null);
         setMessage(
-          "Recording ready. Click Transcribe Audio to convert it to text."
+          "Recording completed! Click Transcribe Recording below to convert your voice into text."
         );
 
         stream.getTracks().forEach((track) => track.stop());
@@ -313,6 +322,7 @@ function App() {
     }
   };
 
+  // Stop microphone recording.
   const stopRecording = () => {
     if (
       recorderRef.current &&
@@ -327,6 +337,7 @@ function App() {
     setTranscript(item.transcript);
     setSelectedHistoryId(item.id);
     setFile(null);
+    setRecordedFile(null);
     setMessage(`Opened transcript: ${item.filename}`);
     setError("");
     setActiveTab("transcribe");
@@ -520,7 +531,7 @@ function App() {
 
             <div className="card">
               <h2>Record Your Voice</h2>
-              <p>Record first, then transcribe your audio.</p>
+              <p>Record your voice, then transcribe it separately.</p>
 
               <div className="record-area">
                 <div
@@ -546,6 +557,24 @@ function App() {
                 >
                   {recording ? "Stop Recording" : "Start Recording"}
                 </button>
+
+                {recordedFile && !recording && (
+                  <>
+                    <p className="file-name">
+                      Recording ready: {recordedFile.name}
+                    </p>
+
+                    <button
+                      className="primary-button"
+                      onClick={handleTranscribe}
+                      disabled={isTranscribing}
+                    >
+                      {isTranscribing
+                        ? "Transcribing Recording..."
+                        : "Transcribe Recording"}
+                    </button>
+                  </>
+                )}
               </div>
             </div>
 
